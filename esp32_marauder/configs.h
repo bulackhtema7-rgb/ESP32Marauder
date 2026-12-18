@@ -13,6 +13,14 @@
   //#define ALLOW_UNVERIFIED_SD_UPDATE
 
   //// BOARD TARGETS
+  // Enable for a CYD 2432S028 with an active-high external touch module
+  // (for example TTP223) connected to GPIO22. This reserves GPIO22 for select
+  // and disables the CYD GPS UART, which otherwise uses GPIO22 as GPS_TX.
+  #define MARAUDER_CYD_EXTERNAL_SELECT
+  #ifdef MARAUDER_CYD_EXTERNAL_SELECT
+    #define MARAUDER_CYD_2USB
+    #define CYD_EXTERNAL_SELECT_PIN 22
+  #endif
   //#define MARAUDER_M5STICKC
   //#define MARAUDER_M5STICKCP2
   //#define MARAUDER_M5STACK_CORE2_AWS
@@ -412,6 +420,9 @@
     //#define HAS_NIMBLE_2
     #define HAS_DIRECT_UPLOAD
   #endif
+  #if defined(MARAUDER_CYD_EXTERNAL_SELECT) && defined(HAS_BATTERY)
+    #error "MARAUDER_CYD_EXTERNAL_SELECT reserves GPIO22; disable the battery I2C profile"
+  #endif
 
   #ifdef MARAUDER_CYD_2USB
     #define HAS_TOUCH
@@ -428,7 +439,9 @@
     #define HAS_SD
     #define USE_SD
     #define HAS_TEMP_SENSOR
-    #define HAS_GPS
+    #ifndef MARAUDER_CYD_EXTERNAL_SELECT
+      #define HAS_GPS
+    #endif
     #define HAS_CYD_TOUCH
     #define HAS_CYD_PORTRAIT
     #define HAS_NIMBLE_2
