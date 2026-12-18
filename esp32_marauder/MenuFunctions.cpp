@@ -391,6 +391,10 @@ void MenuFunctions::main(uint32_t currentTime)
 
   int pre_getTouch = millis();
 
+  #ifdef MARAUDER_CYD_EXTERNAL_SELECT
+    const bool external_select_pressed = cyd_select_btn.justPressed();
+  #endif
+
   #ifdef HAS_ILI9341
     if (!this->disable_touch)
       pressed = display_obj.updateTouch(&t_x, &t_y);
@@ -806,6 +810,9 @@ void MenuFunctions::main(uint32_t currentTime)
         menu_button = up_event ? UP_BUTTON :
                       down_event ? DOWN_BUTTON :
                       released_button == SELECT_BUTTON ? SELECT_BUTTON : -1;
+          #ifdef MARAUDER_CYD_EXTERNAL_SELECT
+            if (external_select_pressed) menu_button = SELECT_BUTTON;
+          #endif
       } else {
         menu_touch_up_repeat.reset();
         menu_touch_down_repeat.reset();
@@ -948,7 +955,10 @@ void MenuFunctions::main(uint32_t currentTime)
           }
         }
         if(menu_button == SELECT_BUTTON) {
-          current_menu->list->get(current_menu->selected).callable();
+          if (current_menu != nullptr && current_menu->list != nullptr &&
+              current_menu->selected < current_menu->list->size()) {
+            current_menu->list->get(current_menu->selected).callable();
+          }
         }
         else {
           if ((wifi_scan_obj.currentScanMode == WIFI_SCAN_OFF) ||

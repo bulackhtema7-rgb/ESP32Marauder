@@ -128,6 +128,9 @@ https://www.online-utility.org/image/convert/to/XBM
   #if (C_BTN >= 0)
     Switches c_btn = Switches(C_BTN, 1000, C_PULL);
   #endif
+  #ifdef MARAUDER_CYD_EXTERNAL_SELECT
+    Switches cyd_select_btn = Switches(CYD_EXTERNAL_SELECT_PIN, 100, false);
+  #endif
   #if defined(MARAUDER_POOM) && (B_BTN >= 0)
     Switches b_btn = Switches(B_BTN, 1000, B_PULL);
   #endif
