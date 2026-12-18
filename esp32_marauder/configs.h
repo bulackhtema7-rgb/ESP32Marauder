@@ -17,6 +17,9 @@
   // (for example TTP223) connected to GPIO22. This reserves GPIO22 for select
   // and disables the CYD GPS UART, which otherwise uses GPIO22 as GPS_TX.
   //#define MARAUDER_CYD_EXTERNAL_SELECT
+  #ifdef MARAUDER_CYD_2USB_EXTERNAL_SELECT
+    #define MARAUDER_CYD_EXTERNAL_SELECT
+  #endif
   #ifdef MARAUDER_CYD_EXTERNAL_SELECT
     #define MARAUDER_CYD_2USB
     #define CYD_EXTERNAL_SELECT_PIN 22
