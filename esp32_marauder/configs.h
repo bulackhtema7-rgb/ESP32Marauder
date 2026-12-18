@@ -2610,9 +2610,14 @@
     #define COMMAND_PREFIX "!"
     
     // Keypad start position, key sizes and spacing
-    #define KEY_X 120 // Centre of key
+    #ifdef MARAUDER_CYD_EXTERNAL_SELECT
+      #define KEY_X 100
+      #define KEY_W 200
+    #else
+      #define KEY_X 120 // Centre of key
+      #define KEY_W 240
+    #endif
     #define KEY_Y 50
-    #define KEY_W 240 // Width and height
     #define KEY_H 22
     #define KEY_SPACING_X 0 // X and Y gap
     #define KEY_SPACING_Y 1

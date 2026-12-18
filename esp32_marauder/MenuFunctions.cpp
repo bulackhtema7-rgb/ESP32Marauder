@@ -278,6 +278,9 @@ void MenuFunctions::displayMenuButtons() {
                               TFT_FARTGRAY);
     }
   #endif
+  #ifdef MARAUDER_CYD_EXTERNAL_SELECT
+    display_obj.tft.fillCircle(SCREEN_WIDTH - 20, SCREEN_HEIGHT / 2, 12, TFT_RED);
+  #endif
 }
 
 // Function to check menu input
