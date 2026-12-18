@@ -1,0 +1,42 @@
+diff --git a/esp32_marauder/MenuFunctions.cpp b/esp32_marauder/MenuFunctions.cpp
+index 977386c..34fc0aa 100644
+--- a/esp32_marauder/MenuFunctions.cpp
++++ b/esp32_marauder/MenuFunctions.cpp
+@@ -616,6 +616,22 @@ void MenuFunctions::main(uint32_t currentTime)
+       bool c_btn_press = this->isKeyPressed('(') || this->isKeyPressed(KEY_ENTER);
+     #endif
+ 
++    // External touch module on TOUCH_SENSE_PIN acts as the SELECT button (rising edge)
++    #if defined(TOUCH_SENSE_PIN)
++    {
++      static bool sense_init = false;
++      static bool sense_last = false;
++      if (!sense_init) {
++        pinMode(TOUCH_SENSE_PIN, INPUT);
++        sense_init = true;
++      }
++      const bool sense_now =
++          (digitalRead(TOUCH_SENSE_PIN) == HIGH) == TOUCH_SENSE_ACTIVE_HIGH;
++      if (sense_now && !sense_last) c_btn_press = true;
++      sense_last = sense_now;
++    }
++    #endif
++
+     #ifndef HAS_ILI9341
+ 
+       if ((c_btn_press) &&
+diff --git a/esp32_marauder/configs.h b/esp32_marauder/configs.h
+index c3d6264..ed2fe47 100644
+--- a/esp32_marauder/configs.h
++++ b/esp32_marauder/configs.h
+@@ -1020,6 +1020,10 @@
+     #ifdef MARAUDER_CYD_2USB
+       #define L_BTN -1
+       #define C_BTN 0
++      // External capacitive touch module (TTP223-style) on IO22 (3.3V/GND/IO22).
++      // Set TOUCH_SENSE_ACTIVE_HIGH to false if your module idles HIGH.
++      #define TOUCH_SENSE_PIN 22
++      #define TOUCH_SENSE_ACTIVE_HIGH true
+       #define U_BTN -1
+       #define R_BTN -1
+       #define D_BTN -1
